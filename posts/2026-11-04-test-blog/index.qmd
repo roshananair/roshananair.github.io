@@ -1,0 +1,28 @@
+---
+title: "My First Blog Post"
+description: "A short description that appears on the listing page"
+date: 11-04-2026
+categories: [Quarto, R, MEDS]
+bibliography: references.bib
+citation:
+    url: https://roshananair.github.io/posts/2026-11-04-test-blog/
+image: ../images/headshot.jpg
+draft: false
+---
+
+Here is where blogpost content begins.
+
+### Method 1 to add footnote
+
+I am going to insert footnote here[^1]
+
+[^1]: Here is the associated footnote text.
+
+### Method 2 Inline
+
+I am going to insert an inline footnote here^[Here is my inline footnote].
+```{r}
+# Can add code chunks and visualisations
+```
+
+This was explored in previous work [@csik2021].

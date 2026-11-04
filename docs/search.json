@@ -12,5 +12,26 @@
     "title": "About",
     "section": "",
     "text": "This edits the about page"
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "Blog",
+    "section": "",
+    "text": "My First Blog Post\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nRoshan Andres Nair\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html",
+    "href": "posts/2026-11-04-test-blog/index.html",
+    "title": "My First Blog Post",
+    "section": "",
+    "text": "Here is where blogpost content begins."
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "href": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "title": "My First Blog Post",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nHere is the associated footnote text.↩︎\nHere is my inline footnote↩︎"
   }
 ]

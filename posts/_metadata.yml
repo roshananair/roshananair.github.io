@@ -1,0 +1,12 @@
+# re-render posts only when source changes
+freeze: auto
+
+# banner-style title blocks
+title-block-banner: true
+
+# author info applied to all posts, add to individual post index.qmd for changing info
+author:
+    - name: Roshan Andres Nair
+      url: https://roshananair.github.io/
+      affiliation: Master of Environmental Data Science, Bren School of Environmental Science & Management, UC Santa Barbara
+      affiliation-url: https://ucsb-meds.github.io/

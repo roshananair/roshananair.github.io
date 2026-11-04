@@ -1,0 +1,8 @@
+---
+title: "Blog"
+listing:
+    contents: posts # must match blog posts folder name
+    type: grid # options are default, grid, or table
+    sort: "date desc" # newer posts first
+    categories: true # enables category filtering
+---
