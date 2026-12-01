@@ -1,24 +1,17 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Roshan Andres Nair",
+    "objectID": "posts/2026-12-01/template.html",
+    "href": "posts/2026-12-01/template.html",
+    "title": "My First Blog Post",
     "section": "",
-    "text": "Roshan Andres Nair is a Master’s student in Environmental Data Science at the Bren School of Environmental Science & Management at UC Santa Barbara. Since earning a Bachelor of Science from UC Santa Barbara’s Environmental Studies Program in 2023, he has worked in cannabis laboratory science and in arts education programs on the Central Coast. Most recently, he has supported research on insect pollinators as a field and laboratory assistant with the Cheadle Center for Biodiversity and Ecological Restoration, and has been curating the terrestrial mollusk collection at the Santa Barbara Museum of Natural History’s Collections & Research Center. Roshan is interested in leveraging data science tools to answer questions about ecosystems and biodiversity, particularly those that draw on natural history collections and ecological data."
+    "text": "Here is where blogpost content begins."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "This edits the about page"
-  },
-  {
-    "objectID": "posts.html",
-    "href": "posts.html",
-    "title": "Blog",
-    "section": "",
-    "text": "My First Blog Post\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nRoshan Andres Nair\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+    "objectID": "posts/2026-12-01/template.html#footnotes",
+    "href": "posts/2026-12-01/template.html#footnotes",
+    "title": "My First Blog Post",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nHere is the associated footnote text.↩︎\nHere is my inline footnote↩︎"
   },
   {
     "objectID": "posts/2026-11-04-test-blog/index.html",
@@ -33,5 +26,40 @@
     "title": "My First Blog Post",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nHere is the associated footnote text.↩︎\nHere is my inline footnote↩︎"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This edits the about page"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Roshan Andres Nair",
+    "section": "",
+    "text": "Roshan Andres Nair is a Master’s student in Environmental Data Science at the Bren School of Environmental Science & Management at UC Santa Barbara. Since earning a Bachelor of Science from UC Santa Barbara’s Environmental Studies Program in 2023, he has worked in cannabis laboratory science and in arts education programs on the Central Coast. Most recently, he has supported research on insect pollinators as a field and laboratory assistant with the Cheadle Center for Biodiversity and Ecological Restoration, and has been curating the terrestrial mollusk collection at the Santa Barbara Museum of Natural History’s Collections & Research Center. Roshan is interested in leveraging data science tools to answer questions about ecosystems and biodiversity, particularly those that draw on natural history collections and ecological data."
+  },
+  {
+    "objectID": "posts/2026-12-01/index.html",
+    "href": "posts/2026-12-01/index.html",
+    "title": "Using False Color Imagery to Depict Burn Scars from the 2025 Palisades and Eaton Fires",
+    "section": "",
+    "text": "Author: Roshan Andres Nair\nGitHub Repository"
+  },
+  {
+    "objectID": "posts/2026-12-01/index.html#about",
+    "href": "posts/2026-12-01/index.html#about",
+    "title": "Using False Color Imagery to Depict Burn Scars from the 2025 Palisades and Eaton Fires",
+    "section": "About",
+    "text": "About\nPurpose:\nThis notebook contains homework 4 for EDS 220: Working with Environmental Datasets. This code produces true and false colour images overlayed with perimeters of the Eaton and Palisades fires that occured in Los Angeles County, California in January of 2025. These maps are itended to demonstrate the application of false colour imagery in portraying landcover types, particularily in burned areas after a fire.\nHighlights:\nThe most important aspects of this exercise include: 1) Searching for and finding appropriate geospatial data from open data portals. 2) Finding information about geospatial datasets form the metadata and working with them to understand what information they contain, their CRS, etc. 3) Combining raster and vector (polygon) datasets. 4) Plotting different types of data with matplotlib. 5) Understanding how using different bands and false colour imagery can illuminate patterns that are not visible with true colour images.\nData Description:\nData for these maps comes from two places: 1) Fire perimeter data is sourced from the California Department of Forestry and Fire Protection (CALFIRE) Fire and Resource Assessment Program (FRAP), which maintains and distributes this historical fire perimeter dataset for California. The specific subset of the data used in this instance is the Recent Large Fire Perimeters (GT 5000 acres), which contains information about and geometries for wildfires from 2021-2025 of 5000 acres or larger. Data was downloaded from the CALFIRE Open Data Portal hosted by ESRI’s ArcGIS. 2) Landsat data was retrieved from the Microsoft Planetary Computer data catalogue and then clipped to an area surrounding the Los Angeles fires. This landsat dataset is Landsat Collection 2 Level-2, which contains atmospherically corrected surface reflectance and surfance temperature image data collected by the Landsat 8 satellite, of which a simplified collection of red, green, blue, SWIR, and NIR bands are used.\nReferences:\n\nCalifornia Department of Forestry and Fire Protection (CAL FIRE), Fire and Resource Assessment Program (FRAP). (2026). Recent Large Fire Perimeters (GT 5000 acres) [Sublayer 1], in California Historical Fire Perimeters (Version Firep25_1) [Data set]. ArcGIS Online. https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d&sublayer=1\nEarth Resources Observation and Science (EROS) Center. (2020). Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [Data set]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6\n\n\n# Import packages\nimport pandas as pd\nimport xarray as xr\nimport geopandas as gpd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.patheffects as pe\nimport rioxarray as rio\n\n\n# URL for fire perimeters\nservice_url = ('https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services'\n'/California_Historic_Fire_Perimeters/FeatureServer'\n'/1/query?where=1%3D1&outFields=*&f=geojson')\n\n# Reading in fire perimeters file from URL\nfire_perimeters = gpd.read_file(service_url)\n\n# Reading in Palisades and Eaton fire landsat\nfire_landsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\n\n# Assiging CRS metadata\nfire_landsat = fire_landsat.rio.write_crs(\"EPSG:32611\")\n\n# Replace missing values in green and blue bands with 0\nfire_landsat[['green', 'blue']] = fire_landsat[['green', 'blue']].fillna(0)\n\n\n# Plotting red, green, and blue bands for a true colour landsat map with NA values replaced with zeros\nfig, ax = plt.subplots()\n\n# Plotting true colour map of Los Angeles\nfire_landsat[['red', 'green', 'blue']].to_dataarray().plot.imshow(robust = True, ax = ax)\n\n# Setting plot title\nax.set_title('True Colour Map of Los Angeles', fontsize = 12, fontweight = 'bold', color = 'black')\n\n# Setting axis labels\nax.set_ylabel('Northing (metres)', fontsize = 12, fontweight = 'bold', color = 'black')\nax.set_xlabel('Easting (metres)', fontsize = 12, fontweight = 'bold', color = 'black')\n\nplt.show()\n\n\n\n\n\n\n\n\n\n# Selecting geometries of fire perimeters for Eaton and Palisades fires\nla_fires = fire_perimeters.loc[(fire_perimeters['FIRE_NAME'].isin(['EATON', 'PALISADES'])), 'geometry']\n\n# Reprojecting fire perimeters from EPSG:4326 (degrees) to EPSG:32611 (meters)\nla_fires = la_fires.to_crs(\"EPSG:32611\")\n\n\n# Plotting false colour map of Los Angeles with Eaton and Palisades fire perimeters\nfig, ax = plt.subplots(figsize = (8, 8))\n\n# Plotting false colour landsat\nfire_landsat[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(robust = True, ax = ax)\n\n# Plotting fire perimeters\nla_fires.plot(ax = ax, facecolor = 'none', edgecolor = 'black', linewidth = 1.5)\n\n# Setting plot title\nax.set_title('False Colour Map of Los Angeles with Palisades and Eaton Fire Perimeters', fontsize = 12, fontweight = 'bold', color = 'black')\n\n# Setting text outline for fire labels\noutline = [pe.withStroke(linewidth =2.5, foreground = '#062D03')]\n\n# Setting fire perimeter labels\nax.text(342000, 3775000, 'Palisades', fontweight = 'bold', fontsize = 12, color = 'white', path_effects = outline)\nax.text(405000, 3785000, 'Eaton', fontweight = 'bold', fontsize = 12, color = 'white', path_effects = outline)\n\n# Setting axis labels\nax.set_ylabel('Northing (metres)', fontsize = 12, fontweight = 'bold', color = 'black')\nax.set_xlabel('Easting (metres)', fontsize = 12, fontweight = 'bold', color = 'black')\n\nplt.show()\n\n\n\n\n\n\n\n\nThe Palisades and Eaton fires in Los Angeles, California both burned in January of 2025. This map depicts the outlines of the two fire perimeters overlayed on a false colour map, which brings out the contrast of burned areas (red) compared to vegetation and urban areas (green/blue, other colours). The false color image, where landsat bands are ordered 7, 5, 4 (corresponding to shortwave infrared 1, near infrared, and red, respectively) is a common band combination used for vegetative analysis to pick up differences in vegetation cover. In this case, you can see the burn scars of these two large fires clearly on the backdrop of unburned vegetation and urban area. It is also clear that to the West of the Palisades fire there is an additonal red area, which corresponds to the burn scar left by the Franklin fire, which occured less than a moth prior to the Palisades and Eaton fires in December of 2024."
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Using False Color Imagery to Depict Burn Scars from the 2025 Palisades and Eaton Fires\n\n\n\nPython\n\nGeospatial\n\nRemote Sensing\n\n\n\nMapping post-fire burn scars in Los Angeles County using Landsat 8 SWIR/NIR bands and CAL FIRE perimeter data.\n\n\n\nRoshan Andres Nair\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMy First Blog Post\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nRoshan Andres Nair\n\n\nNov 4, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMy First Blog Post\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nRoshan Andres Nair\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
   }
 ]

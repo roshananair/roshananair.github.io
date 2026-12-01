@@ -2,7 +2,9 @@
   {
     "listing": "/posts.html",
     "items": [
-      "/posts/2026-11-04-test-blog/index.html"
+      "/posts/2026-12-01/index.html",
+      "/posts/2026-11-04-test-blog/index.html",
+      "/posts/2026-12-01/template.html"
     ]
   }
 ]
