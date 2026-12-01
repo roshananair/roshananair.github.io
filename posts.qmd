@@ -1,5 +1,5 @@
 ---
-title: "Blog"
+title: "MEDS Portfolio"
 listing:
     contents: posts # must match blog posts folder name
     type: grid # options are default, grid, or table
