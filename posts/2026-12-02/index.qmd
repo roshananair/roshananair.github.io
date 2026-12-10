@@ -1,6 +1,6 @@
 ---
-title: "Mariculture Suitability on the US West Coast"
-subtitle: "Balancing Species Habitat Suitability with Marine Protected Areas"
+title: "Mariculture Suitability on the U.S. Pacific Coast"
+description: "Mapping and Quantifying Suitable Area for Mariculture for Four Target Species on the U.S. Pacific Coast."
 author: "Roshan Andres Nair"
 date: "2026-11-30"
 image: California_yellowtail.jpg
