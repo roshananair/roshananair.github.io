@@ -3,6 +3,8 @@ title: "Mariculture Suitability on the US West Coast"
 subtitle: "Balancing Species Habitat Suitability with Marine Protected Areas"
 author: "Roshan Andres Nair"
 date: "2026-11-30"
+image: California_yellowtail.jpg
+image-alt: "California Yellowtail on November 12, 2024 by Zoefricker"
 categories: [R, Geospatial]
 format:
   html:
