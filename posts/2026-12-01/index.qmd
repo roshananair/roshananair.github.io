@@ -10,7 +10,7 @@ jupyter: eds220-env
 format:
   html:
     code-fold: true
-    code-summary: "Show R Code"
+    code-summary: "Show Python Code"
 execute:
   warning: false
   message: false
