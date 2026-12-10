@@ -113,10 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-
-
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-
 
 
 </head>
@@ -230,7 +227,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>Author: <a href="https://github.com/roshananair">Roshan Andres Nair</a></strong></p>
 <p><strong><a href="https://github.com/roshananair/la-fires-2025">GitHub Repository</a></strong></p>
-<p>!!!ADD POST IMAGE WITH CITATION!!!</p>
 <section id="about" class="level2">
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <section id="context-purpose" class="level3">
@@ -254,7 +250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><em><strong>Impact Observatory 10m Annual Land Use / Land Cover:</strong> Land cover imagery from the ESA Sentinel-2 from 2023 at 10-metre resolution, used to establish a baseline land cover in the burned areas.</em></li>
 <li><em><strong>California State Boundary (US Census Bureau):</strong> TIGER/Line boundary shapefile of the State of California used to provide regional context for the study area and raster data.</em></li>
 </ul>
-<div id="41a461cc" class="cell" data-execution_count="1">
+<div id="1b2d9706" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import packages</span></span>
@@ -278,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-preparation" class="level2">
 <h2 class="anchored" data-anchor-id="data-preparation">Data Preparation</h2>
 <p>To evaluate the pre- and post-fire landscapes, vector fire boundaries are integrated with multi-spectral and classified satellite imagery. The 2025 Eaton and Palisades fire perimeters are queried from CAL FIRE’s ArcGIS REST API and reprojected into EPSG:32611 so all measurements are in metres. Alongside the fire boundaries, a post-fire Landsat 8 scene from February of 2025, a California state shapefile, and a lookup table mapping Impact Observatory land cover codes to classes and colours are loaded.</p>
-<div id="3a673ec5" class="cell" data-execution_count="2">
+<div id="ef5d1e9e" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># URL for fire perimeters</span></span>
@@ -312,7 +308,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="a.-pre-fire-land-cover-composition" class="level2">
 <h2 class="anchored" data-anchor-id="a.-pre-fire-land-cover-composition">A. Pre-Fire Land Cover Composition</h2>
 <p>Prior to analysing burn scars, it is useful to contextualise the geography of Los Angeles. Plotting the visible bands red, green, and blue provides a natural colour baseline understanding of the regions coastal and inland mountains, and the urban sprawl.</p>
-<div id="14c0a431" class="cell" data-execution_count="3">
+<div id="bcbfd6d0" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting red, green, and blue bands for a true colour landsat map with NA values replaced with zeros</span></span>
@@ -340,7 +336,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><em><strong>Figure 1:</strong> True colour map of the Los Angeles, California area (February, 2025).</em></p>
 <p>In true colour imagery immediately following the fires, it is difficult to discern the slightly darkened areas that were burned. Quantifying what burned requires a classified pre-fire land cover baseline; using the Microsoft Planetary Computer STAC API, a 2023 Impact Observatory 1–metre annual Land Use / Land Cover (LULC) tile inteesecting the fire perimeters is retrieved. By mapping the LULC raster tile footprint against the boundary of the State of California, hows the spatial coverage of the raster tile and confirms coverage of both fires.</p>
-<div id="f3a067d7" class="cell" data-execution_count="4">
+<div id="5bb3b2f9" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>la_fires_bbox <span class="op">=</span> <span class="bu">list</span>(la_fires.to_crs(<span class="st">'epsg:4326'</span>).total_bounds)</span>
@@ -392,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><em><strong>Figure 2:</strong> Land Use and Land Cover (LULC) raster extent overlayed on the perimeter of the State of California, USA, with the areas of interest, the 2025 Palisades and Eaton Fires, plotted in red.</em></p>
 <p>Now, fire perimeters are aligned to the CRS of the LULC raster and the LULC raster is clipped to the fire boundaries. By overlaying the clipped LULC classes on top of a muted true colour Landsat map of Los Angeles, the extent of wildland and urban burned areas is revealed.</p>
-<div id="8e6e292f" class="cell" data-execution_count="5">
+<div id="d80759fe" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Match CRS's and verify update</span></span>
@@ -403,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> lulc.rio.clip_box(<span class="op">*</span>la_fires_match.total_bounds).rio.clip(la_fires_match.geometry)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="75bba475" class="cell" data-execution_count="6">
+<div id="29ab3392" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating legend for land cover within burn areas</span></span>
@@ -446,7 +442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><em><strong>Figure 3:</strong> Land Use and Land Cover within the 2025 Los Angeles fire perimeters before the fires in 2023, overlayed on a true colour map of the Los Angeles area.</em></p>
 <p>To transition from visualising burns to understanding the fires impact quantitatively, the acreage and percent share of each pre-fire land cover class were calculated for both fires. Because Sentinel-2 pixels represent a 10 by 10 metre area, multiplying pixel counts by 0.000247105 acres/m² provides burned area by land cover class.</p>
-<div id="d643f334" class="cell" data-execution_count="7">
+<div id="9ca74239" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Function to calculate area in acres and proportion for each land cover class</span></span>
@@ -544,7 +540,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><em><strong>Figure 4:</strong> For each fire, Palisades and Eaton, the area of each land cover type burned in acres and the percentage of the total burned area it consitutes. Rangeland, trees, and built areas are the largest land cover types affected.</em></p>
 <p>By comparing the relative land cover composition of both fires’ burned areas with each other, the shared wildland and urban footprint of the events can be highlighted. Both of these fires were fueled by the coastal chapparal and scrub classified as rangeland which accounted for just shy of 50% of burned acres for both fires (Palisades: 49.2%, Eaton: 48.7%). Many acres of trees in forested canyons and riparian areas were also burned in both fires (Palisades: 29.9%, Eaton: 27.4%). And since both of these fires occured in wildland areas interfacing with the urban landscape of Los Angeles, winds drove these fires into the built environment, and in the end, urban infrastructure comprised more than 20% of burned areas in both fires (Palisades: 20.8%, Eaton: 22.9%).</p>
-<div id="6a53c978" class="cell" data-execution_count="8">
+<div id="3c2c159a" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Land cover burn comparison plot</span></span>
@@ -597,7 +593,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="b.-false-colour-burn-scar-imagery" class="level2">
 <h2 class="anchored" data-anchor-id="b.-false-colour-burn-scar-imagery">B. False Colour Burn Scar Imagery</h2>
 <p>True colour imagery does not capture burned areas well, however, there are wavelengths of radiation that do a good job of responding to fire-induced changes in vegetation and soil exposure; healthy green vegetation absorbs shortwave infrared radiation (SWIR) and strongly reflects near-infrared (NIR) wavelengths due to leaf water content. Conversely, SWIR2 is reflected and NIR is absorbed by burned vegetation and exposed dry soils, as they lose water content and chlorophyll. Mapping the SWIR2, NIR, and Red bands (Landsat 8 bands 7, 5, and 4) to the red, green, and blue channels, respectively, allows for the production of a false colour image that highlights the burn scars. Unburned vegetation appears green, whereas burned areas appear red and orange in this false colour image. Overlaying the fire perimeters on the burn scars demonstrates how well the spectral burn scars match the boundaries—and reveals the unlabled burn scar for the Decemeber 2024 Franklin Fire in the Santa Monica Mountains, preceeding the Palisades fire by just a month.</p>
-<div id="4f648ac9" class="cell" data-execution_count="9">
+<div id="dc603dc4" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting false colour map of Los Angeles with Eaton and Palisades fire perimeters</span></span>

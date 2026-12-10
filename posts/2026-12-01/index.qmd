@@ -3,6 +3,8 @@ title: "Using False Color Imagery to Depict Burn Scars from the 2025 Palisades a
 description: "Mapping post-fire burn scars in Los Angeles County using Landsat 8 SWIR/NIR bands and CAL FIRE perimeter data."
 author: "Roshan Andres Nair"
 date: "2026-12-01"
+image: AerialPalisadesFire.png
+image-alt: "Airplane Photograph of the Palisadses Fire on January 10, 2025 by Pacamah"
 categories: [Python, Geospatial, Remote Sensing]
 jupyter: eds220-env
 format:
@@ -17,8 +19,6 @@ execute:
 **Author: [Roshan Andres Nair](https://github.com/roshananair)**
 
 **[GitHub Repository](https://github.com/roshananair/la-fires-2025)**
-
-!!!ADD POST IMAGE WITH CITATION!!!
 
 ## About
 
