@@ -111,35 +111,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -226,13 +197,28 @@ window.Quarto = {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#species-of-interest-biophysical-requirements-values-arbitrary-need-corection-and-citation" id="toc-species-of-interest-biophysical-requirements-values-arbitrary-need-corection-and-citation" class="nav-link" data-scroll-target="#species-of-interest-biophysical-requirements-values-arbitrary-need-corection-and-citation">Species of Interest &amp; Biophysical Requirements (VALUES ARBITRARY, NEED CORECTION AND CITATION)</a></li>
-  <li><a href="#data-preparation-spatial-processing" id="toc-data-preparation-spatial-processing" class="nav-link" data-scroll-target="#data-preparation-spatial-processing">Data Preparation &amp; Spatial Processing</a></li>
+  <li><a href="#terms" id="toc-terms" class="nav-link" data-scroll-target="#terms">Terms</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#species-of-interest-biophysical-requirements" id="toc-species-of-interest-biophysical-requirements" class="nav-link" data-scroll-target="#species-of-interest-biophysical-requirements">Species of Interest &amp; Biophysical Requirements</a></li>
+  <li><a href="#data-preparation-spatial-processing" id="toc-data-preparation-spatial-processing" class="nav-link" data-scroll-target="#data-preparation-spatial-processing">Data Preparation &amp; Spatial Processing</a>
+  <ul class="collapse">
+  <li><a href="#pacific-coast-mpas-by-protection-level-analysis-treatment" id="toc-pacific-coast-mpas-by-protection-level-analysis-treatment" class="nav-link" data-scroll-target="#pacific-coast-mpas-by-protection-level-analysis-treatment">Pacific Coast MPAs by Protection Level &amp; Analysis Treatment</a></li>
+  </ul></li>
   <li><a href="#suitability-function-for-multiple-species" id="toc-suitability-function-for-multiple-species" class="nav-link" data-scroll-target="#suitability-function-for-multiple-species">Suitability Function for Multiple Species</a></li>
-  <li><a href="#regional-suitablility-for-four-maricultured-species-arbitrary-values-need-to-edit" id="toc-regional-suitablility-for-four-maricultured-species-arbitrary-values-need-to-edit" class="nav-link" data-scroll-target="#regional-suitablility-for-four-maricultured-species-arbitrary-values-need-to-edit">Regional Suitablility for Four Maricultured Species (ARBITRARY VALUES NEED TO EDIT)</a></li>
-  <li><a href="#impacts-of-mpa-exclusion" id="toc-impacts-of-mpa-exclusion" class="nav-link" data-scroll-target="#impacts-of-mpa-exclusion">Impacts of MPA Exclusion</a></li>
-  <li><a href="#ranked-regional-summary" id="toc-ranked-regional-summary" class="nav-link" data-scroll-target="#ranked-regional-summary">Ranked Regional Summary</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#regional-suitablility-for-four-maricultured-species" id="toc-regional-suitablility-for-four-maricultured-species" class="nav-link" data-scroll-target="#regional-suitablility-for-four-maricultured-species">Regional Suitablility for Four Maricultured Species</a></li>
+  <li><a href="#impacts-of-mpa-exclusion" id="toc-impacts-of-mpa-exclusion" class="nav-link" data-scroll-target="#impacts-of-mpa-exclusion">Impacts of MPA Exclusion</a>
+  <ul class="collapse">
+  <li><a href="#mapping-pacific-coast-marine-protected-areas" id="toc-mapping-pacific-coast-marine-protected-areas" class="nav-link" data-scroll-target="#mapping-pacific-coast-marine-protected-areas">Mapping Pacific Coast Marine Protected Areas</a></li>
+  <li><a href="#comparing-suitable-area-between-species-regions-after-mpa-exclusions" id="toc-comparing-suitable-area-between-species-regions-after-mpa-exclusions" class="nav-link" data-scroll-target="#comparing-suitable-area-between-species-regions-after-mpa-exclusions">Comparing Suitable Area Between Species &amp; Regions After MPA Exclusions</a></li>
+  </ul></li>
+  <li><a href="#regional-summary-of-mariculture-suitability" id="toc-regional-summary-of-mariculture-suitability" class="nav-link" data-scroll-target="#regional-summary-of-mariculture-suitability">Regional Summary of Mariculture Suitability</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#regional-mariculture-siting-potential" id="toc-regional-mariculture-siting-potential" class="nav-link" data-scroll-target="#regional-mariculture-siting-potential">Regional Mariculture Siting Potential</a></li>
+  <li><a href="#limitations-caveats" id="toc-limitations-caveats" class="nav-link" data-scroll-target="#limitations-caveats">Limitations &amp; Caveats</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -245,48 +231,63 @@ window.Quarto = {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Understanding the potential for expanding US West Coast marine aquaculture (mariculture) requires balancing species’ physiological requirements with marine protected areas (MPAs). This analysis identifies thermally and bathymetrically suitable mariculture environments across five Exclusive Economic Zone (EEZ) regions for four commercially important West Coast species, while excluding <strong>Marine Protected Areas (MPAs)</strong> that do not permit aquaculture.</p>
+<p>Global food supply and security remain persistent challenges prioritised by the United Nations Sustainable Development Goals (SDGs), particularly SDG 2 (Zero Hunger) and SDG 12 (Responsible Consumption and Production) (United Nations, 2015). Mariculture (marine aquaculture) has the potential to offer a more sustainable protein source than terrestrial livestock production to supply global demand (Hall et al., 2011), with projections suggesting it could satisfy global seafood demand using less than 0.015% of total ocean area (Gentry et al., 2017). At the same time, SDG 14 (Life Below Water) highlights the need for responsible stewardship of oceans and fisheries (United Nations, 2015). In the United States, realising the potential for sustainable expansion of Pacific Coast mariculture requires balancing species’ physiological requirements with existing conservation areas. This analysis identifies thermally and bathymetrically suitable mariculture environments across five United States Exclusive Economic Zone (EEZ) regions for four commercially important West Coast species, while excluding Marine Protected Areas (MPAs) that do not permit mariculture. Using raster overlays and zonal statistics, this geospatial workflow quanitifies gross biophysically suitable habitat and net suitable mariculture area after accounting for strictly protected waters.</p>
 </section>
-<section id="species-of-interest-biophysical-requirements-values-arbitrary-need-corection-and-citation" class="level2">
-<h2 class="anchored" data-anchor-id="species-of-interest-biophysical-requirements-values-arbitrary-need-corection-and-citation">Species of Interest &amp; Biophysical Requirements (VALUES ARBITRARY, NEED CORECTION AND CITATION)</h2>
+<section id="terms" class="level2">
+<h2 class="anchored" data-anchor-id="terms">Terms</h2>
+<p><strong>Exclusive Economic Zone (EEZ)</strong>: Established by the 1982 United Nations Convention on the Law of the Sea, an EEZ is an area extending up to 200 nautical miles from a country’s coast where a country has exclusive rights to management, conservation, and extraction. Effectively a country’s maritime territory.</p>
+<p><strong>Marine Protected Area (MPA)</strong>: A legal or management designation applied to a particular ocean or coastal area which describes the areas protection and appropriate uses. Protection levels range from strict no-take reserves to multiple use areas that allow for regulated fishing, aquaculture, or recreation.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<ol type="1">
+<li><a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php"><strong>Sea Surface Temperature (SST)</strong></a>: Mean annual sea surface temperatures from 2008-2012, sourced from NOAA Coral Reef Watch (CRW) Daily Global 5 km raster layers to establish a baseline for SST across the U.S. Pacific Coast.</li>
+<li><a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area"><strong>Bathymetry (Depth)</strong></a>: Ocean depth across the U.S. Pacific Coast, sourced from the General Bathymetric Chart of the Oceans (GEBCO), which is global raster data for elevation/bathymetry of oceans.</li>
+<li><a href="https://www.marineregions.org/eez.php"><strong>Exclusive Economic Zones (EEZs)</strong></a>: Maritime jurisdictional boundaries, sourced from the Marine Regions Maritime Boundaries Geodatabase. Shapefiles for the 5 U.S. Pacific Coast sub-regions, which extend up to 200 nautical miles offshore.</li>
+<li><a href="https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/"><strong>Marine Protected Areas (MPAs)</strong></a>: Geospatial boundaries and legal protection levels for marine protected areas, sourced from the 2023 NOAA Marine Protecxted Areas Inventory. MPAs were filtered by legal protection level to exclude reserves where mariculture is prohibited.</li>
+</ol>
+</section>
+<section id="species-of-interest-biophysical-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="species-of-interest-biophysical-requirements">Species of Interest &amp; Biophysical Requirements</h2>
+<p>These four target species are high-value shellfish and finfish suited to commercial mariculture along the Pacific Coast of the U.S. Depth ranges reflect practical operational limits for maricultural gear and/or divers rather than wild population depth distributions to account for diver harvesting of shellfish, intertidal and subtidal shellfish beds, and offshore net-pen finfish cages. Temperatures are established juvenile and/or adult grow out tolerable ranges.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Species</th>
 <th style="text-align: left;">Common Name</th>
-<th style="text-align: center;">Optimal SST (°C)</th>
+<th style="text-align: center;">Optimal Temperature (°C)</th>
 <th style="text-align: center;">Depth Range (m)</th>
-<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">References</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><em>Magallana gigas</em></td>
-<td style="text-align: left;"><strong>Giant Cupped Oyster</strong></td>
-<td style="text-align: center;">15 – 30</td>
-<td style="text-align: center;">0 - 15</td>
-<td style="text-align: left;"><a href="https://www.sealifebase.ca/summary/Magallana-gigas.html">sealifebase.ca</a></td>
+<td style="text-align: left;"><em>Crassostrea gigas</em></td>
+<td style="text-align: left;"><strong>Pacific Oyster</strong></td>
+<td style="text-align: center;">11 – 34</td>
+<td style="text-align: center;">0 - 40</td>
+<td style="text-align: left;"><a href="https://www.fao.org/fishery/culturedspecies/crassostrea_gigas/en">UN FAO</a> <a href="https://invasions.si.edu/nemesis/jtmd/species_summary/crassostrea%20gigas">JTMD Smithsonian</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><em>Panopea generosa</em></td>
 <td style="text-align: left;"><strong>Pacific Geoduck</strong></td>
-<td style="text-align: center;">8 – 18</td>
-<td style="text-align: center;">0 - 20</td>
-<td style="text-align: left;">cite temp and depth for subtidal</td>
+<td style="text-align: center;">7.5 – 19</td>
+<td style="text-align: center;">2 - 17</td>
+<td style="text-align: left;"><a href="https://www.aerinjacob.ca/uploads/1/0/5/5/10559030/lancaster__2017__recommendations_for_developing_shellfish_aquaculture_on_bc_central_coast.pdf">Lancaster, 2017</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><em>Seriola dorsalis</em></td>
 <td style="text-align: left;"><strong>California Yellowtail</strong></td>
-<td style="text-align: center;">15 – 25</td>
-<td style="text-align: center;">0 - 30</td>
-<td style="text-align: left;">cite depth of pens and temp</td>
+<td style="text-align: center;">15 – 24</td>
+<td style="text-align: center;">20 - 200</td>
+<td style="text-align: left;"><a href="https://www.aquariumofpacific.org/onlinelearningcenter/species/california_yellowtail">Aquarium of the Pacific</a> <a href="https://onlinelibrary.wiley.com/doi/10.1111/raq.12625">Morro et al., 2022</a> <a href="https://www.researchgate.net/publication/319110152_Mapping_the_global_potential_for_marine_aquaculture">Gentry et al., 2017</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><em>Anoplopoma fimbria</em></td>
 <td style="text-align: left;"><strong>Sablefish (Black Cod)</strong></td>
-<td style="text-align: center;">4 – 12</td>
-<td style="text-align: center;">0 - 30</td>
-<td style="text-align: left;">cite depth of pens and temp</td>
+<td style="text-align: center;">4 – 18</td>
+<td style="text-align: center;">20 - 200</td>
+<td style="text-align: left;"><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jwas.12769">Goetz et al., 2021</a> <a href="https://onlinelibrary.wiley.com/doi/10.1111/raq.12625">Morro et al., 2022</a> <a href="https://www.researchgate.net/publication/319110152_Mapping_the_global_potential_for_marine_aquaculture">Gentry et al., 2017</a></td>
 </tr>
 </tbody>
 </table>
@@ -294,148 +295,250 @@ window.Quarto = {
 <section id="data-preparation-spatial-processing" class="level2">
 <h2 class="anchored" data-anchor-id="data-preparation-spatial-processing">Data Preparation &amp; Spatial Processing</h2>
 <p>All environmental rasters (2008–2012 mean Sea Surface Temperature and ocean bathymetry) and vector boundaries (West Coast EEZ regions and the 2023 NOAA MPA Inventory) are aligned to a common Coordinate Reference System (CRS), spatial extent, and grid resolution before running suitability calculations.</p>
+<ol type="1">
+<li><strong>Thermal Baseline</strong>: Annual SST rasters from 2008-2012 are averaged into a composite raster, then temperatures converted from Kelvin to Celcius.</li>
+<li><strong>Bathymetric Alignment</strong>: Depth raster is cropped to SST composite raster extent, cleaned of missing values, resampled to match the 5 km SST grid, and then masked above sea level to retain only marine cells.</li>
+<li><strong>MPA Filtering &amp; Rasterisation</strong>: MPA polygons are projected to the SST raster CRS, filtered to exclude no-mariculture protection levels, then rasterised.</li>
+<li><strong>EEZ Cell Area</strong>: EEZ polygons are rasterised by sub-region, then cell areas are calculated.</li>
+</ol>
 <div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading packages</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Setting plot theme</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading EEZ, Bathymetric, and SST spatial data</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">'data/wc_regions_clean.shp'</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>depth <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">'data/depth.tif'</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">c</span>(</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2008.tif'</span>,</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2009.tif'</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2010.tif'</span>,</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2011.tif'</span>,</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2012.tif'</span>))</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Converting to Mean SST in Celcius</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>sst_mean_c <span class="ot">&lt;-</span> <span class="fu">mean</span>(sst, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="fl">273.15</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>depth_cropped <span class="ot">&lt;-</span> <span class="fu">crop</span>(depth, sst_mean_c)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>depth_cropped[depth_cropped <span class="sc">==</span> <span class="dv">32767</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span> <span class="co"># correcting any NA values</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>bathymetry <span class="ot">&lt;-</span> <span class="fu">resample</span>(depth_cropped, sst_mean_c, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>bathymetry[bathymetry <span class="sc">&gt;</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cowplot)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Setting global plot theme</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading in depth raster</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>depth <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">'data/depth.tif'</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">c</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2008.tif'</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2009.tif'</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2010.tif'</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2011.tif'</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">'data/average_annual_sst_2012.tif'</span>))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating 5-year mean SST and converting to Celcius</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sst_mean_c <span class="ot">&lt;-</span> <span class="fu">mean</span>(sst, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="fl">273.15</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading EEZ shapefile, transforming CRS, vectorising</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">'data/wc_regions_clean.shp'</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rgn =</span> <span class="fu">as.character</span>(rgn)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="fu">crs</span>(sst_mean_c))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>eez_vector <span class="ot">&lt;-</span> <span class="fu">vect</span>(eez)</span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking for raster geometry alignment</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(sst_mean_c, bathymetry, <span class="at">lyrs =</span> <span class="cn">FALSE</span>, <span class="at">stopOnError =</span> <span class="cn">FALSE</span>), <span class="fu">max</span>(<span class="fu">values</span>(bathymetry), <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">&lt;</span> <span class="dv">0</span>)</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading and filtering to protection levels prohibiting aquaculture, rasterising MPA inventory</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>mpa_vector <span class="ot">&lt;-</span> <span class="fu">vect</span>(<span class="st">'data/NOAA_Marine_Protected_Areas_Inventory_2023/NOAA_MPAI_2023.gdb'</span>, <span class="at">layer =</span> <span class="st">'NOAA_MPA_Inventory'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(<span class="fu">crs</span>(sst_mean_c)) <span class="sc">|&gt;</span> </span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">crop</span>(<span class="fu">ext</span>(eez))</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co"># MPA protection levels (121 strictly protected MPAs excluded, 172 multiple-use MPAs retained)</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(mpa_vector<span class="sc">$</span>Prot_Lvl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-            No Access               No Take  Uniform Multiple Use 
-                   21                    95                   166 
-   Zoned Multiple Use Zoned w/No Take Areas 
-                    6                     5 </code></pre>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Cropping, cleaning, resampling, and masking depth to marine cells</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>depth_cropped <span class="ot">&lt;-</span> <span class="fu">crop</span>(depth, sst_mean_c)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>depth_cropped[depth_cropped <span class="sc">==</span> <span class="dv">32767</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span> <span class="co"># correcting any NA values</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>bathymetry <span class="ot">&lt;-</span> <span class="fu">resample</span>(depth_cropped, sst_mean_c, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>bathymetry[bathymetry <span class="sc">&gt;</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>bathymetry <span class="ot">&lt;-</span> <span class="fu">mask</span>(bathymetry, eez_vector)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking for raster geometry alignment</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(sst_mean_c, bathymetry, <span class="at">lyrs =</span> <span class="cn">FALSE</span>, <span class="at">stopOnError =</span> <span class="cn">FALSE</span>), <span class="fu">max</span>(<span class="fu">values</span>(bathymetry), <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">&lt;=</span> <span class="dv">0</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading MPAs, reprojecting to SST CRS, cropping to EEZ extent</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>mpa_vector <span class="ot">&lt;-</span> <span class="fu">vect</span>(<span class="st">'data/NOAA_Marine_Protected_Areas_Inventory_2023/NOAA_MPAI_2023.gdb'</span>, <span class="at">layer =</span> <span class="st">'NOAA_MPA_Inventory'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(<span class="fu">crs</span>(sst_mean_c)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">crop</span>(eez_vector)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering to protection levels prohibiting aquaculture</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>stricter_protection_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'No Take'</span>, <span class="st">'No Access'</span>, <span class="st">'Zoned w/No Take Areas'</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>mpa_stricter <span class="ot">&lt;-</span> mpa_vector[mpa_vector<span class="sc">$</span>Prot_Lvl <span class="sc">%in%</span> stricter_protection_levels, ]</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Rasterising protetced MPAs (1 = aquaculture prohibited)</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>mpa_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(mpa_stricter, sst_mean_c, <span class="at">field =</span> <span class="dv">1</span>, <span class="at">background =</span> <span class="dv">0</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating cell areas, extracting total areas by EEZ polygon</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(sst_mean_c, <span class="at">unit =</span> <span class="st">'km'</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>eez_raw <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(cell_size, eez_vector, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>eez<span class="sc">$</span>total_eez_km2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(eez_raw[, <span class="fu">ncol</span>(eez_raw)])</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Loading US western states and transforming to EEZ CRS</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>west_coast <span class="ot">&lt;-</span> spData<span class="sc">::</span>us_states <span class="sc">|&gt;</span> <span class="fu">filter</span>(NAME <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'Washington'</span>, <span class="st">'Oregon'</span>, <span class="st">'California'</span>, <span class="st">'Nevada'</span>, <span class="st">'Idaho'</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(sf<span class="sc">::</span><span class="fu">st_crs</span>(eez))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>stricter_protection_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'No Take'</span>, <span class="st">'No Access'</span>, <span class="st">' Zoned w/No Take Areas'</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mpa_stricter <span class="ot">&lt;-</span> mpa_vector[mpa_vector<span class="sc">$</span>Prot_Lvl <span class="sc">%in%</span> stricter_protection_levels, ]</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>mpa_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(mpa_vector, sst_mean_c, <span class="at">field =</span> <span class="dv">1</span>, <span class="at">background =</span> <span class="dv">0</span>) <span class="co"># MPA = 1, else = 0</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Computing EEZ grids and regional area</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>eez_vector <span class="ot">&lt;-</span> <span class="fu">vect</span>(eez)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez_vector, sst_mean_c, <span class="at">field =</span> <span class="st">'rgn'</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(sst_mean_c, <span class="at">unit =</span> <span class="st">'km'</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>eez_area_tot <span class="ot">&lt;-</span> <span class="fu">zonal</span>(cell_size, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">total_eez_km2 =</span> area)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="pacific-coast-mpas-by-protection-level-analysis-treatment" class="level3">
+<h3 class="anchored" data-anchor-id="pacific-coast-mpas-by-protection-level-analysis-treatment">Pacific Coast MPAs by Protection Level &amp; Analysis Treatment</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(<span class="fu">table</span>(<span class="at">protection_level =</span> <span class="fu">trimws</span>(mpa_vector<span class="sc">$</span>Prot_Lvl))) <span class="sc">|&gt;</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">status =</span> <span class="fu">if_else</span>(protection_level <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'No Take'</span>, <span class="st">'No Access'</span>, <span class="st">'Zoned w/No Take Areas'</span>), <span class="st">'Excluded (Prohibited)'</span>, <span class="st">'Retained (Multiple-Use)'</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(status, <span class="fu">desc</span>(Freq)) <span class="sc">|&gt;</span> </span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">'NOAA MPA Protection Level'</span>, <span class="st">'MPA Count'</span>, <span class="st">'Mariculture Treatment'</span>), <span class="at">align =</span> <span class="fu">c</span>(<span class="st">'l'</span>, <span class="st">'r'</span>, <span class="st">'l'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">NOAA MPA Protection Level</th>
+<th style="text-align: right;">MPA Count</th>
+<th style="text-align: left;">Mariculture Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">No Take</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: left;">Excluded (Prohibited)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">No Access</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: left;">Excluded (Prohibited)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zoned w/No Take Areas</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Excluded (Prohibited)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Uniform Multiple Use</td>
+<td style="text-align: right;">145</td>
+<td style="text-align: left;">Retained (Multiple-Use)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zoned Multiple Use</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Retained (Multiple-Use)</td>
+</tr>
+</tbody>
+</table>
 </div>
+</div>
+</section>
 </section>
 <section id="suitability-function-for-multiple-species" class="level2">
 <h2 class="anchored" data-anchor-id="suitability-function-for-multiple-species">Suitability Function for Multiple Species</h2>
-<p>The <code>suitable()</code> function reclassifies bathymetric and temperature tolerances into binary suitability masks, removes cells intersecting MPAs, computes both raw area (<span class="math inline">\(\text{km}^2\)</span>) and percentage of total EEZ area, and returns a <code>tmap</code> visualization and a summary table.</p>
+<p>To evaluate the suitability of each target species systematically, the <code>suitable()</code> function has the following workflow:</p>
+<ol type="1">
+<li><strong>Binary Reclassification</strong>: Assigning 1 to cells within the species’ suitable temperature and depth tolerance windows and 0 to cells outside of them. Bathymetric values are negative below sea level, so min_depth and max_depth are evaluated between -max_depth and -min_depth.</li>
+<li><strong>Gross vs.&nbsp;Net Spatial Overlay</strong>: Multiplying the reclassified depth and SST layers to isolate the gross biophysical suitability, then multiplying by (1 - mpa_raster) to remove MPAs prohibiting mariculture and to produce net suitable areas.</li>
+<li><strong>Zonal Area Aggregation</strong>: Masking the cell area raster by both suitability layers and summing the total area within each EEZ sub-region.</li>
+<li><strong>Map Visualisation</strong>: Generating a standardised tmap panel map displaying net suitabe mariculture area by EEZ sub-region with the spatial footprint of suitable area cells.</li>
+</ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>suitable <span class="ot">&lt;-</span> <span class="cf">function</span>(min_temp_c, max_temp_c, min_depth_m, max_depth_m, species){</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify depth</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  bathymetry_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span>min_depth_m, <span class="dv">9999</span>, <span class="dv">0</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span>max_depth_m, <span class="sc">-</span>min_depth_m, <span class="dv">1</span>,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="dv">9999</span>, <span class="sc">-</span>max_depth_m, <span class="dv">0</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  bathymetry_reclass <span class="ot">&lt;-</span> <span class="fu">classify</span>(bathymetry, bathymetry_matrix, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">right =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify SST</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  sst_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="dv">9999</span>, min_temp_c, <span class="dv">0</span>,</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      min_temp_c, max_temp_c, <span class="dv">1</span>,</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      max_temp_c, <span class="dv">9999</span>, <span class="dv">0</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  sst_reclass <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_c, sst_matrix, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">right =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Biophysical suitability (temp and depth), suitable = 1, unsuitable = 0</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  gross_suitable <span class="ot">&lt;-</span> bathymetry_reclass <span class="sc">*</span> sst_reclass</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  gross_area_raster <span class="ot">&lt;-</span> <span class="fu">mask</span>(cell_size, gross_suitable, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Biophysical Suitability, excluding MPAs (gross_suitable = 1 &amp; mpa_raster = 0)</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  net_suitable <span class="ot">&lt;-</span> gross_suitable <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> mpa_raster)</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  net_area_raster <span class="ot">&lt;-</span> <span class="fu">mask</span>(cell_size, net_suitable, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Summarising by EEZ</span></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  gross_df <span class="ot">&lt;-</span> <span class="fu">zonal</span>(gross_area_raster, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">gross_km2 =</span> area)</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  net_df <span class="ot">&lt;-</span> <span class="fu">zonal</span>(net_area_raster, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(<span class="at">net_km2 =</span> area)</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  summary_df <span class="ot">&lt;-</span> eez_area_tot <span class="sc">|&gt;</span> </span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(gross_df, <span class="at">by =</span> <span class="st">'rgn'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(net_df, <span class="at">by =</span> <span class="st">'rgn'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">species =</span> species, <span class="at">gross_km2 =</span> <span class="fu">replace_na</span>(gross_km2, <span class="dv">0</span>), <span class="at">net_km2 =</span> <span class="fu">replace_na</span>(net_km2, <span class="dv">0</span>), <span class="at">mpa_excluded_km2 =</span> gross_km2 <span class="sc">-</span> net_km2, <span class="at">percent_eez_net =</span> <span class="fu">round</span>((net_km2 <span class="sc">/</span> total_eez_km2) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(net_km2))</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Joining summary with EEZ polygons</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  map_join <span class="ot">&lt;-</span> <span class="fu">left_join</span>(eez, summary_df, <span class="at">by =</span> <span class="st">'rgn'</span>)</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Making map (needs edits to make it look good)</span></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  plot <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(map_join) <span class="sc">+</span> </span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_basemap</span>(<span class="st">'Esri.WorldGrayCanvas'</span>) <span class="sc">+</span> </span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'net_km2'</span>, <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'brewer.yl_gn_bu'</span>), <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="fu">expression</span>(<span class="st">'Net Area (km'</span><span class="sc">^</span><span class="dv">2</span><span class="sc">*</span><span class="st">')'</span>), <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'right'</span>, <span class="st">'CENTER'</span>), <span class="at">title.size =</span> <span class="fl">0.7</span>, <span class="at">text.size =</span> <span class="fl">0.65</span>, <span class="at">item.height =</span> <span class="fl">0.5</span>, <span class="at">item.width =</span> <span class="fl">0.5</span>, <span class="at">padding =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span>))) <span class="sc">+</span></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(<span class="fu">mask</span>(net_suitable, net_suitable, <span class="at">maskvalues =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> <span class="st">'#d95f02'</span>), <span class="at">col.legend =</span> <span class="fu">tm_legend_hide</span>()) <span class="sc">+</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">str_wrap</span>(species, <span class="at">width =</span> <span class="dv">22</span>), <span class="at">size =</span> <span class="fl">0.85</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="at">pos.h =</span> <span class="fl">0.95</span>, <span class="at">pos.v =</span> <span class="fl">0.75</span>, <span class="at">just.h =</span> <span class="st">'right'</span>, <span class="at">just.v =</span> <span class="st">'center'</span>), <span class="at">fontface =</span> <span class="st">'bold'</span>) <span class="sc">+</span></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_text</span>(<span class="at">text =</span> <span class="st">'rgn'</span>, <span class="at">size =</span> <span class="fl">0.55</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>) <span class="sc">+</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'RIGHT'</span>, <span class="st">'top'</span>), <span class="at">text.size =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">type =</span> <span class="st">'arrow'</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'left'</span>, <span class="st">'top'</span>), <span class="at">size =</span> <span class="fl">1.2</span>)</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">map =</span> plot, <span class="at">summary =</span> summary_df, <span class="at">raster =</span> net_suitable))</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>suitable <span class="ot">&lt;-</span> <span class="cf">function</span>(min_temp_c, max_temp_c, min_depth_m, max_depth_m, species){</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify depth, negative values below sea level</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  bathymetry_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span>min_depth_m, <span class="dv">9999</span>, <span class="dv">0</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span>max_depth_m, <span class="sc">-</span>min_depth_m, <span class="dv">1</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="dv">9999</span>, <span class="sc">-</span>max_depth_m, <span class="dv">0</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  bathymetry_reclass <span class="ot">&lt;-</span> <span class="fu">classify</span>(bathymetry, bathymetry_matrix, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">right =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify SST (Celcius)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  sst_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="dv">9999</span>, min_temp_c, <span class="dv">0</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>      min_temp_c, max_temp_c, <span class="dv">1</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      max_temp_c, <span class="dv">9999</span>, <span class="dv">0</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  sst_reclass <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_c, sst_matrix, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">right =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Gross biophysical suitability (temp and depth), suitable = 1, unsuitable = 0</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  gross_suitable <span class="ot">&lt;-</span> bathymetry_reclass <span class="sc">*</span> sst_reclass</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  gross_area_raster <span class="ot">&lt;-</span> cell_size <span class="sc">*</span> gross_suitable</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Net biophysical Suitability, excluding MPAs (gross_suitable = 1 &amp; mpa_raster = 0)</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  net_suitable <span class="ot">&lt;-</span> gross_suitable <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> mpa_raster)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  net_area_raster <span class="ot">&lt;-</span> cell_size <span class="sc">*</span> net_suitable</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Summarising gross and net suitable area by EEZ polygon</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  gross_raw <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(gross_area_raster, eez_vector, <span class="at">fun =</span> sum, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  net_raw   <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(net_area_raster,   eez_vector, <span class="at">fun =</span> sum, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  gross_values <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(gross_raw[, <span class="fu">ncol</span>(gross_raw)])</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  net_values   <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(net_raw[, <span class="fu">ncol</span>(net_raw)])</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Attaching results to EEZ, adding a contrast column</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  map_join <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">species =</span> species, <span class="at">gross_km2 =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(gross_values), <span class="dv">0</span>, gross_values), <span class="at">net_km2 =</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(net_values), <span class="dv">0</span>, net_values), <span class="at">mpa_excluded_km2 =</span> gross_km2 <span class="sc">-</span> net_km2,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">percent_eez_net =</span> <span class="fu">round</span>((net_km2 <span class="sc">/</span> total_eez_km2) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="at">text_col =</span> <span class="fu">ifelse</span>(net_km2 <span class="sc">&gt;</span> (<span class="fu">max</span>(net_km2, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> <span class="fl">0.6</span>), <span class="st">'white'</span>, <span class="st">'black'</span>), <span class="at">rgn_label =</span> <span class="fu">gsub</span>(<span class="st">" "</span>, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>, rgn)) <span class="sc">|&gt;</span> </span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>()</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Creating summary table</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  summary_df <span class="ot">&lt;-</span> map_join <span class="sc">|&gt;</span> </span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(net_km2))</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Building regional suitability map</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>  plot <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(map_join, <span class="at">bbox =</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="dv">129</span>, <span class="at">ymin =</span> <span class="dv">30</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="dv">114</span>, <span class="at">ymax =</span> <span class="fl">49.5</span>), <span class="at">crs =</span> <span class="dv">4326</span>)) <span class="sc">+</span> </span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'net_km2'</span>, <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'brewer.yl_gn_bu'</span>, <span class="at">value.na =</span> <span class="st">'#f7f7f7'</span>), <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="fu">expression</span>(<span class="st">'Net Area (km'</span><span class="sc">^</span><span class="dv">2</span><span class="sc">*</span><span class="st">')'</span>), <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'right'</span>, <span class="st">'bottom'</span>), <span class="at">title.size =</span> <span class="fl">0.75</span>, <span class="at">text.size =</span> <span class="fl">0.65</span>, <span class="at">frame =</span> <span class="cn">TRUE</span>, <span class="at">bg.color =</span> <span class="st">'white'</span>, <span class="at">bg.alpha =</span> <span class="fl">0.9</span>)) <span class="sc">+</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(west_coast) <span class="sc">+</span> </span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'#e5e5e5'</span>, <span class="at">col =</span> <span class="st">'#999999'</span>, <span class="at">lwd =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(<span class="fu">mask</span>(net_suitable, net_suitable, <span class="at">maskvalues =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> <span class="st">'#d95f02'</span>, <span class="at">labels =</span> <span class="st">'Suitable Area'</span>), <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">''</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'right'</span>, <span class="st">'bottom'</span>), <span class="at">text.size =</span> <span class="fl">0.65</span>, <span class="at">frame =</span> <span class="cn">FALSE</span>)) <span class="sc">+</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(map_join) <span class="sc">+</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_text</span>(<span class="at">text =</span> <span class="st">'rgn_label'</span>, <span class="at">size =</span> <span class="fl">0.55</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>, <span class="at">col =</span> <span class="st">'text_col'</span>, <span class="at">col.scale =</span> <span class="fu">tm_scale_asis</span>()) <span class="sc">+</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">str_wrap</span>(species, <span class="at">width =</span> <span class="dv">50</span>), <span class="at">size =</span> <span class="fl">0.95</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>) <span class="sc">+</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_layout</span>(<span class="at">frame =</span> <span class="cn">TRUE</span>, <span class="at">bg.color =</span> <span class="st">'#f0f4f8'</span>, <span class="at">asp =</span> <span class="fl">0.85</span>, <span class="at">component.autoscale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">map =</span> plot, <span class="at">summary =</span> summary_df, <span class="at">raster =</span> net_suitable))</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </section>
-<section id="regional-suitablility-for-four-maricultured-species-arbitrary-values-need-to-edit" class="level2">
-<h2 class="anchored" data-anchor-id="regional-suitablility-for-four-maricultured-species-arbitrary-values-need-to-edit">Regional Suitablility for Four Maricultured Species (ARBITRARY VALUES NEED TO EDIT)</h2>
+<section id="regional-suitablility-for-four-maricultured-species" class="level2">
+<h2 class="anchored" data-anchor-id="regional-suitablility-for-four-maricultured-species">Regional Suitablility for Four Maricultured Species</h2>
+<p>Applying each target species’ biophysical requirements across the aligned environmental rasters reveals latitudinal and bathymetric paterns of mariculture suitability along the U.S. Pacific Coast.</p>
+<ol type="1">
+<li><strong>Pacific Oyster (Crassostrea gigas)</strong>: Has broad nearshore suitability driven by a wide thermal tolerance. Protected bays and shallow coastal shelves also drive suitability for this oyster in Washington, Central, and Southern California.</li>
+<li><strong>Pacific Geoduck (Panopea generosa)</strong>: Has a localised nearshore suitability distribution due to the shallow intertidal waters needed to culture geoduck and harvest by diver. Suitable areas are concentrated in Washington, secondarily in Central California, where there are shallow shelves and bays.</li>
+<li><strong>California Yellowtail (Seriola dorsalis)</strong>: Has the strongest latitudinal restriction, requiring warmer water off the coast of Southern California in locations where offshore net-pens can be anchored. Yellowtail has no viable suitable mariculture area, according to this model, North of Southern California.</li>
+<li><strong>Sablefish (Anoplopoma fimbria)</strong>: Has the largest spatial footprint for suitability along the Pacific Coast, as offshore net-pens can be anchored across the continental shelf, and sablefish tolerate cooler temperature waters of Washington and Oregon particularly. Suitability is more limited in California’s warmer waters.</li>
+</ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Running suitable function on the four species of interest</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>oyster  <span class="ot">&lt;-</span> <span class="fu">suitable</span>(<span class="dv">15</span>, <span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">15</span>, <span class="st">'Giant Cupped Oyster (Magallana gigas)'</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>geoduck <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="dv">8</span>, <span class="dv">18</span>, <span class="dv">0</span>, <span class="dv">20</span>, <span class="st">'Pacific Geoduck (Panopea generosa)'</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>abalone <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">0</span>, <span class="dv">30</span>, <span class="st">'California Yellowtail (Seriola dorsalis)'</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sable   <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="dv">4</span>, <span class="dv">12</span>, <span class="dv">0</span>, <span class="dv">30</span>, <span class="st">'Sablefish (Anoplopoma fimbria)'</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Making comparison grid</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tmap_arrange</span>(oyster<span class="sc">$</span>map, geoduck<span class="sc">$</span>map, abalone<span class="sc">$</span>map, sable<span class="sc">$</span>map, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Running suitable function on the four species of interest</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>oyster  <span class="ot">&lt;-</span> <span class="fu">suitable</span>(<span class="dv">11</span>, <span class="dv">34</span>, <span class="dv">0</span>, <span class="dv">40</span>, <span class="st">'Pacific Oyster (Crassostrea gigas)'</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>geoduck <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="fl">7.5</span>, <span class="dv">19</span>, <span class="dv">2</span>, <span class="dv">17</span>, <span class="st">'Pacific Geoduck (Panopea generosa)'</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>yellowtail <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="dv">18</span>, <span class="dv">24</span>, <span class="dv">20</span>, <span class="dv">200</span>, <span class="st">'California Yellowtail (Seriola dorsalis)'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>sable   <span class="ot">&lt;-</span> <span class="fu">suitable</span>( <span class="dv">4</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">200</span>, <span class="st">'Sablefish (Anoplopoma fimbria)'</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding compass and scalebar to first panel</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>oyster_map <span class="ot">&lt;-</span> oyster<span class="sc">$</span>map <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="at">text.size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_compass</span>(<span class="at">type =</span> <span class="st">'arrow'</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'left'</span>, <span class="st">'top'</span>), <span class="at">size =</span> <span class="fl">1.2</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Converting each panel to a grid grob</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">tmap_grob</span>(oyster_map, <span class="at">asp =</span> <span class="fl">1.1</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">tmap_grob</span>(geoduck<span class="sc">$</span>map, <span class="at">asp =</span> <span class="fl">1.1</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>g3 <span class="ot">&lt;-</span> <span class="fu">tmap_grob</span>(yellowtail<span class="sc">$</span>map, <span class="at">asp =</span> <span class="fl">1.1</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>g4 <span class="ot">&lt;-</span> <span class="fu">tmap_grob</span>(sable<span class="sc">$</span>map, <span class="at">asp =</span> <span class="fl">1.1</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining to a 2x2 grid</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>map_grid <span class="ot">&lt;-</span> <span class="fu">plot_grid</span>(g1, g2, g3, g4, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">align =</span> <span class="st">'hv'</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating title banner</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>title_banner <span class="ot">&lt;-</span> <span class="fu">ggdraw</span>() <span class="sc">+</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">draw_label</span>(<span class="st">'Thermally and Bathymetrically Suitable Mariculture Area (km²) Across U.S. Pacific Coast EEZ Sub-Regions'</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>, <span class="at">size =</span> <span class="dv">14</span>, <span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking title above grid</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_grid</span>(title_banner, map_grid, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">rel_heights =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/run-model-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/run-model-1.png" class="img-fluid figure-img" width="960"></p>
 </figure>
 </div>
 </div>
@@ -443,20 +546,65 @@ window.Quarto = {
 </section>
 <section id="impacts-of-mpa-exclusion" class="level2">
 <h2 class="anchored" data-anchor-id="impacts-of-mpa-exclusion">Impacts of MPA Exclusion</h2>
+<p>Comparing gross biophysical suitability (ocean environments meeting temperature and depth requirements for the organism) for mariculture with net available area (suitable area outside of strictly protected MPAs) reveals how marine conservation policy shapes the potential for maricultural growth on the U.S. Pacific Coast. Evaluating biophysical parameters alone vastly overestimates realistically suitable area, as areas that are suitable for mariculture are oftem prime natural habitats and may have a conservation designation. Separating available habitat from MPA exclusions tells a regional story.</p>
+<ol type="1">
+<li><strong>Nearshore vs.&nbsp;Offshore</strong>: Shallow-water bivales, like the Pacific Oyster and Pacific Geoduck, and the warm-water California Yellowtail experience strong reductions in suitable mariculture space from MPA exclusions, as MPA’s are concentrated along coasts and island shelves. Whereas, Sablefish retain the majority of bross biophysical footprint, as suitable offshore continental shelf environments often extend beyond coastal MPAs.</li>
+</ol>
+<section id="mapping-pacific-coast-marine-protected-areas" class="level3">
+<h3 class="anchored" data-anchor-id="mapping-pacific-coast-marine-protected-areas">Mapping Pacific Coast Marine Protected Areas</h3>
+<p>U.S. Pacific Coast Marine Protected Areas are heavily concentrated in Washington and Central California, as well as around the California Channel Islands. Most of these sites encompass shallow nearshore or shelf environments managed under multiple-use designations that have the potential to permit some types of mariculture. While Southern California and the Channel Islands contain large MPAs, more strict no-take reserves that prohibit aquaculture are smaller coastal areas. Consequently, these stricter MPA exclusions reude the sutiable area for mariculture for three of these four target species—Pacific Oyster, Pacific Geoduck, and Sablefish—while California Yellowtail’s offshore shelf suitable habitat remains unaffected.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Converting MPAs to sf, classifying exclusion status</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mpa_sf <span class="ot">&lt;-</span> mpa_vector <span class="sc">|&gt;</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">if_else</span>(<span class="fu">trimws</span>(Prot_Lvl) <span class="sc">%in%</span> stricter_protection_levels, <span class="st">'Excluded (Prohibited)'</span>, <span class="st">'Retained (Multiple-Use)'</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating map of US Pacific Coast MPAs by mariculture exclusion status</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(eez, <span class="at">bbox =</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="dv">129</span>, <span class="at">ymin =</span> <span class="dv">30</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="dv">114</span>, <span class="at">ymax =</span> <span class="fl">49.5</span>), <span class="at">crs =</span> <span class="dv">4326</span>)) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'#d9eaf2'</span>, <span class="at">col =</span> <span class="st">'#7fa8bd'</span>, <span class="at">lwd =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(west_coast) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'#e5e5e5'</span>, <span class="at">col =</span> <span class="st">'#999999'</span>, <span class="at">lwd =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(mpa_sf) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'status'</span>, <span class="at">col =</span> <span class="cn">NA</span>, <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">'Excluded (Prohibited)'</span> <span class="ot">=</span> <span class="st">'#e34a33'</span>, <span class="st">'Retained (Multiple-Use)'</span> <span class="ot">=</span> <span class="st">'#2b8cbe'</span>)), <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">'MPA Status'</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="at">bg.color =</span> <span class="st">'white'</span>, <span class="at">bg.alpha =</span> <span class="fl">0.9</span>, <span class="at">title.size =</span> <span class="fl">0.85</span>, <span class="at">text.size =</span> <span class="fl">0.75</span>, <span class="at">frame =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(eez) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(<span class="at">text =</span> <span class="st">'rgn'</span>, <span class="at">size =</span> <span class="fl">0.65</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'right'</span>, <span class="st">'bottom'</span>), <span class="at">text.size =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_compass</span>(<span class="at">type =</span> <span class="st">'arrow'</span>, <span class="at">position =</span> <span class="fu">tm_pos_in</span>(<span class="st">'left'</span>, <span class="st">'top'</span>), <span class="at">size =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">'U.S. Pacific Coast Marine Protected Areas (MPAs, 2023)'</span>, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>), <span class="at">size =</span> <span class="fl">0.95</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>, <span class="at">bg.color =</span> <span class="st">'white'</span>, <span class="at">bg.alpha =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_layout</span>(<span class="at">frame =</span> <span class="cn">TRUE</span>, <span class="at">bg.color =</span> <span class="st">'#f0f4f8'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/mpa-map-1.png" class="img-fluid figure-img" width="624"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="comparing-suitable-area-between-species-regions-after-mpa-exclusions" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-suitable-area-between-species-regions-after-mpa-exclusions">Comparing Suitable Area Between Species &amp; Regions After MPA Exclusions</h3>
+<p>Evaluating biophysical tolerances alone can</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting suitable areas before and after MPA exclusion</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(oyster<span class="sc">$</span>summary, geoduck<span class="sc">$</span>summary, abalone<span class="sc">$</span>summary, sable<span class="sc">$</span>summary)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(oyster<span class="sc">$</span>summary, geoduck<span class="sc">$</span>summary, yellowtail<span class="sc">$</span>summary, sable<span class="sc">$</span>summary)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>results <span class="sc">|&gt;</span> </span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(net_km2, mpa_excluded_km2), <span class="at">names_to =</span> <span class="st">'status'</span>, <span class="at">values_to =</span> <span class="st">'area_km2'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">recode</span>(status, <span class="at">net_km2 =</span> <span class="st">'Available (Outside MPAs)'</span>, <span class="at">mpa_excluded_km2 =</span> <span class="st">'Excluded (Inside MPAs)'</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(rgn, area_km2), <span class="at">y =</span> area_km2, <span class="at">fill =</span> status)) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(net_km2, mpa_excluded_km2), <span class="at">names_to =</span> <span class="st">'status'</span>, <span class="at">values_to =</span> <span class="st">'suitable_km2'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">recode</span>(status, <span class="at">net_km2 =</span> <span class="st">'Available (Outside MPAs)'</span>, <span class="at">mpa_excluded_km2 =</span> <span class="st">'Excluded (Inside MPAs)'</span>), <span class="at">rgn =</span> <span class="fu">factor</span>(rgn, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'Southern California'</span>, <span class="st">'Central California'</span>, <span class="st">'Northern California'</span>, <span class="st">'Oregon'</span>, <span class="st">'Washington'</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> rgn, <span class="at">y =</span> suitable_km2, <span class="at">fill =</span> status)) <span class="sc">+</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> species, <span class="at">scales =</span> <span class="st">'free_x'</span>) <span class="sc">+</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">'Available (Outside MPAs)'</span> <span class="ot">=</span> <span class="st">'#2b8cbe'</span>, <span class="st">'Excluded (Inside MPAs)'</span> <span class="ot">=</span> <span class="st">'#e34a33'</span>)) <span class="sc">+</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Gross vs. Net Suitable Mariculture Area After MPA Exclusions'</span>, <span class="at">subtitle =</span> <span class="st">'US West Coast EEZ Regions (2023 NOAA MPA Inventory)'</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">'Area (km'</span><span class="sc">^</span><span class="dv">2</span><span class="sc">*</span><span class="st">')'</span>), <span class="at">fill =</span> <span class="st">'Regulatory Status'</span>) <span class="sc">+</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">'bottom'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>comma) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">'Available (Outside MPAs)'</span> <span class="ot">=</span> <span class="st">'#2b8cbe'</span>, <span class="st">'Excluded (Inside MPAs)'</span> <span class="ot">=</span> <span class="st">'#e34a33'</span>)) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Gross vs. Net Suitable Mariculture Area After MPA Exclusions'</span>, <span class="at">subtitle =</span> <span class="st">'US West Coast EEZ Regions (2023 NOAA MPA Inventory)'</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">'Area (km'</span><span class="sc">^</span><span class="dv">2</span><span class="sc">*</span><span class="st">')'</span>), <span class="at">fill =</span> <span class="st">'Regulatory Status'</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">'bottom'</span>, <span class="at">strip.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">'#f0f4f8'</span>), <span class="at">strip.text =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">'bold'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -466,14 +614,21 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="ranked-regional-summary" class="level2">
-<h2 class="anchored" data-anchor-id="ranked-regional-summary">Ranked Regional Summary</h2>
+</section>
+<section id="regional-summary-of-mariculture-suitability" class="level2">
+<h2 class="anchored" data-anchor-id="regional-summary-of-mariculture-suitability">Regional Summary of Mariculture Suitability</h2>
+<p>To translate spatial outputs into usable metrics, this summary table reports gross biophysically suitable area, MPA-excluded area, net available area (after MPA exclusions), and percent of total EEZ area suitable for mariculture for each target species within each EEZ sub-region. Because Pacific Coast EEZ sub-regions vary in size, using percentages alongside raw suitable area allows for inter-sub-regional suitability comparisons, and prevents larger sub-regions from obscuring potential in smaller ones.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generating a summary table of suitable area before and after MPA exclusion for each species in each EEZ region</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>results <span class="sc">|&gt;</span> </span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">Species =</span> species, <span class="st">'EEZ Region'</span> <span class="ot">=</span> rgn, <span class="st">'Gross Suitable (km²)'</span> <span class="ot">=</span> gross_km2, <span class="st">'Excluded by MPAs (km²)'</span> <span class="ot">=</span> mpa_excluded_km2, <span class="st">'Net Available (km²)'</span> <span class="ot">=</span> net_km2, <span class="st">'% of EEZ'</span> <span class="ot">=</span> percent_eez_net) <span class="sc">|&gt;</span> </span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rgn =</span> <span class="fu">factor</span>(rgn, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'Washington'</span>, <span class="st">'Oregon'</span>, <span class="st">'Northern California'</span>, <span class="st">'Central California'</span>, <span class="st">'Southern California'</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(species, rgn) <span class="sc">|&gt;</span> </span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">Species =</span> species, <span class="st">'EEZ Region'</span> <span class="ot">=</span> rgn, <span class="st">'Gross Suitable (km²)'</span> <span class="ot">=</span> gross_km2, <span class="st">'Excluded by MPAs (km²)'</span> <span class="ot">=</span> mpa_excluded_km2, <span class="st">'Net Available (km²)'</span> <span class="ot">=</span> net_km2, <span class="st">'% of EEZ'</span> <span class="ot">=</span> percent_eez_net) <span class="sc">|&gt;</span> </span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">1</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="fu">c</span>(<span class="st">'l'</span>, <span class="st">'l'</span>, <span class="st">'r'</span>, <span class="st">'r'</span>, <span class="st">'r'</span>, <span class="st">'r'</span>), <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">','</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
@@ -496,164 +651,164 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Giant Cupped Oyster (Magallana gigas)</td>
+<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
 <td style="text-align: left;">Washington</td>
-<td style="text-align: right;">2130.1</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">2130.1</td>
-<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Giant Cupped Oyster (Magallana gigas)</td>
+<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
 <td style="text-align: left;">Southern California</td>
-<td style="text-align: right;">981.3</td>
-<td style="text-align: right;">53.6</td>
-<td style="text-align: right;">927.7</td>
+<td style="text-align: right;">143.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">143.4</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">1,544.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,544.1</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">537.1</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">521.7</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">358.9</td>
+<td style="text-align: right;">32.9</td>
+<td style="text-align: right;">326.0</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">1,037.8</td>
+<td style="text-align: right;">17.4</td>
+<td style="text-align: right;">1,020.3</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">498.2</td>
+<td style="text-align: right;">106.4</td>
+<td style="text-align: right;">391.8</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pacific Oyster (Crassostrea gigas)</td>
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">1,595.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,595.4</td>
+<td style="text-align: right;">2.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pacific Oyster (Crassostrea gigas)</td>
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">712.2</td>
+<td style="text-align: right;">30.6</td>
+<td style="text-align: right;">681.6</td>
 <td style="text-align: right;">0.4</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Giant Cupped Oyster (Magallana gigas)</td>
-<td style="text-align: left;">Central California</td>
-<td style="text-align: right;">651.8</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">651.8</td>
-<td style="text-align: right;">0.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Giant Cupped Oyster (Magallana gigas)</td>
+<td style="text-align: left;">Pacific Oyster (Crassostrea gigas)</td>
 <td style="text-align: left;">Northern California</td>
-<td style="text-align: right;">508.7</td>
+<td style="text-align: right;">227.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">508.7</td>
-<td style="text-align: right;">0.3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Giant Cupped Oyster (Magallana gigas)</td>
-<td style="text-align: left;">Oregon</td>
-<td style="text-align: right;">476.2</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">476.2</td>
-<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">227.0</td>
+<td style="text-align: right;">0.1</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
-<td style="text-align: left;">Washington</td>
-<td style="text-align: right;">4095.4</td>
-<td style="text-align: right;">621.7</td>
-<td style="text-align: right;">3473.7</td>
-<td style="text-align: right;">5.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
+<td style="text-align: left;">Pacific Oyster (Crassostrea gigas)</td>
 <td style="text-align: left;">Central California</td>
-<td style="text-align: right;">1963.1</td>
-<td style="text-align: right;">393.0</td>
-<td style="text-align: right;">1570.1</td>
-<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">2,306.6</td>
+<td style="text-align: right;">34.6</td>
+<td style="text-align: right;">2,272.0</td>
+<td style="text-align: right;">1.1</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
-<td style="text-align: left;">Oregon</td>
-<td style="text-align: right;">1333.1</td>
-<td style="text-align: right;">30.8</td>
-<td style="text-align: right;">1302.3</td>
+<tr class="odd">
+<td style="text-align: left;">Pacific Oyster (Crassostrea gigas)</td>
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">1,871.4</td>
+<td style="text-align: right;">355.6</td>
+<td style="text-align: right;">1,515.9</td>
 <td style="text-align: right;">0.7</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
-<td style="text-align: left;">Southern California</td>
-<td style="text-align: right;">1193.0</td>
-<td style="text-align: right;">159.6</td>
-<td style="text-align: right;">1033.4</td>
-<td style="text-align: right;">0.5</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Pacific Geoduck (Panopea generosa)</td>
-<td style="text-align: left;">Northern California</td>
-<td style="text-align: right;">932.2</td>
-<td style="text-align: right;">65.9</td>
-<td style="text-align: right;">866.3</td>
-<td style="text-align: right;">0.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
-<td style="text-align: left;">Washington</td>
-<td style="text-align: right;">2130.1</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">2130.1</td>
-<td style="text-align: right;">3.1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
-<td style="text-align: left;">Southern California</td>
-<td style="text-align: right;">1373.6</td>
-<td style="text-align: right;">71.4</td>
-<td style="text-align: right;">1302.1</td>
-<td style="text-align: right;">0.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
-<td style="text-align: left;">Central California</td>
-<td style="text-align: right;">651.8</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">651.8</td>
-<td style="text-align: right;">0.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
-<td style="text-align: left;">Northern California</td>
-<td style="text-align: right;">508.7</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">508.7</td>
-<td style="text-align: right;">0.3</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">California Yellowtail (Seriola dorsalis)</td>
-<td style="text-align: left;">Oregon</td>
-<td style="text-align: right;">476.2</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">476.2</td>
-<td style="text-align: right;">0.3</td>
-</tr>
 <tr class="even">
 <td style="text-align: left;">Sablefish (Anoplopoma fimbria)</td>
 <td style="text-align: left;">Washington</td>
-<td style="text-align: right;">5121.2</td>
-<td style="text-align: right;">1113.7</td>
-<td style="text-align: right;">4007.5</td>
-<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">14,806.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">14,806.6</td>
+<td style="text-align: right;">21.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sablefish (Anoplopoma fimbria)</td>
 <td style="text-align: left;">Oregon</td>
-<td style="text-align: right;">1689.7</td>
-<td style="text-align: right;">46.0</td>
-<td style="text-align: right;">1643.7</td>
-<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">15,615.1</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">15,569.5</td>
+<td style="text-align: right;">8.7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sablefish (Anoplopoma fimbria)</td>
 <td style="text-align: left;">Northern California</td>
-<td style="text-align: right;">1337.9</td>
-<td style="text-align: right;">131.7</td>
-<td style="text-align: right;">1206.2</td>
-<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">7,486.6</td>
+<td style="text-align: right;">248.2</td>
+<td style="text-align: right;">7,238.4</td>
+<td style="text-align: right;">4.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Sablefish (Anoplopoma fimbria)</td>
 <td style="text-align: left;">Central California</td>
-<td style="text-align: right;">1777.1</td>
-<td style="text-align: right;">580.0</td>
-<td style="text-align: right;">1197.1</td>
-<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">8,450.6</td>
+<td style="text-align: right;">188.1</td>
+<td style="text-align: right;">8,262.5</td>
+<td style="text-align: right;">4.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sablefish (Anoplopoma fimbria)</td>
 <td style="text-align: left;">Southern California</td>
-<td style="text-align: right;">623.0</td>
-<td style="text-align: right;">35.3</td>
-<td style="text-align: right;">587.8</td>
-<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">7,896.3</td>
+<td style="text-align: right;">1,903.2</td>
+<td style="text-align: right;">5,993.1</td>
+<td style="text-align: right;">2.9</td>
 </tr>
 </tbody>
 </table>
@@ -662,7 +817,53 @@ window.Quarto = {
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>Determining feasable locations for siting mariculture projects requires balancing biophysical constraints of the animals with the physical and legal constrains of marine protected areas, among others. With known temperature and depth requirements for each species and the type of aquaculture they are suited to (pen-raised, beds, etc.), maps can be made for suitable areas for the animals. However, there are many human dimensions to mariculture, MPA restrictions being significant. The NOAA MPA Inventory classifies sites by legal protection tier (Prot_Lvl) rather than activity-specific aquaculture rules, therefore No Take, No Impact, No Access, and Zoned w/No Take Areas sites were excluded as possible sites for development, where resource extraction and seafloor/water-column alterations are prohibited.</p>
+<section id="regional-mariculture-siting-potential" class="level3">
+<h3 class="anchored" data-anchor-id="regional-mariculture-siting-potential">Regional Mariculture Siting Potential</h3>
+<p>Determining feasable locations for siting mariculture projects along the U.S. Pacific Coast requires balancing biophysical constraints of the animals with the physical constrains of aquaculture gear and the legal boundaries of Marine Protected Areas. This spatial analysis shows latitudinal and bathymetric trends across the 5 EEZ sub-regions.</p>
+<ol type="1">
+<li><strong>Offshore Finfish Capacity</strong>: Sablefish (Anoplopoma fimbria) has the largest total suitable area for net-pen mariculture across Washington, Oregon, and California. They retain the highest percentage of EEZ waters and retain the majority of the biophysically suitable habitat outside of strict MPAs.</li>
+<li><strong>Nearshore Shellfish Protential</strong>: Pacific Oyster (Crassostrea gigas) and Pacific Geoduck (Panopea generosa) have smaller suitable area footprints due to their shallow coastal requirements, with Washington, Central, and Southern California hosting the largest concentrations of suitable mariculture habitats.</li>
+<li><strong>Subtropical Finfish Capacity</strong>: California Yellowtail (Seriola dorsalis) has 100% of its projected suitable area in the Southern California EEZ sub-region, driven by temperature requirements. The suitable offshore shelf habitat in Southern California did not overlap with exclusions of strict MPAs.</li>
+</ol>
+<p>After accounting for strict MPA aquaculture restrictions, large ocean areas within the U.S. EEZ remain suitable for mariculture.</p>
+</section>
+<section id="limitations-caveats" class="level3">
+<h3 class="anchored" data-anchor-id="limitations-caveats">Limitations &amp; Caveats</h3>
+<p>In additon to biophysical suitability, human and regulatory dimensions also govern suitability for mariculture. A major regulatory caveat of this analysis is the use of 2023 NOAA MPA Inventory protection levels to filter which MPAs would permit aquaculture, rather than selecting MPAs to include based on aquaculture-specific regulations. By excluding No Take, No Access, and Zoned w/No Take Areas, areas where resource extraction and seafloor/water column alterations are not permitted were omitted as suitable sites. Multiple-use MPAs establish site-specific regulations and could differ in ability to permit aquaculture development. Some other specific limitations would warrant consideration and addition to this siting workflow.</p>
+<ol type="1">
+<li><strong>5 km Resolution &amp; Narrow Coastal MPAs</strong>: Rasterising MPA polygons onto a 5 km grid could underrepresent small or narrow nearshore strict MPAs. In the case of Southern California, the small and nearshore MPAs might not reduce the suitable area for some species, namely California Yellowtail, when they should.</li>
+<li><strong>Thermal Means</strong>: Using a 5-year mean annual SST baseline smoothes seasonal and daily variation in temperature, reducing the effect of extremes, which could significantly effect areas where the thermal tolerances of target species would be exceeded and cloud areas that would cause physiological thermal stress.</li>
+<li><strong>Other Maritime Uses</strong>: The oceans within EEZs are used for a varitey of human activities. This includes maritime activites like shipping, military, commercial fishing, drilling, offshore energy, transportation, and recreation, as well as land uses like industrial agriculture or logging. These uses effect the areas where mariculture could be sited, as to maintain shipping lanes, oil and gas extraction activities, ferries, active harbours, and poor water quality from industrial land use runoff, etc.</li>
+</ol>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion">Conclusion</h3>
+<p>In order to transition from general regional suitability to more site-specific planning, future spatial analyses could benefit from a few considerations.</p>
+<ol type="1">
+<li><strong>Ocean Use Conflicts</strong>: Overlaying alternate use data could illuminate some keep rubbing points. Incorporating shipping lanes, military activities, submarine ports, commercial fishing zones, and offshore energy projects could allow for finer scale understanding of where unencumbered aquaculture could be established.</li>
+<li><strong>Dynamic Climate &amp; Oceanographic Data</strong>: Integrating additional dynamic layers to the analysis could further tighten the analysis; seasonal SST metrics, warming projections, dissolved oxygen, nutrients, and benthic substrate (for benthic invertebrates) would also allow for more site-specific planning.</li>
+<li><strong>Operational Feasability</strong>: Accounting for wave action, tides, currents, distance to harbour/port infrastructure, and aquaculture supply-chains could render some sites more preferred than others for maricultural development.</li>
+</ol>
+<p>Integration of organismal and aquacultural biophysical requirements with regulatory boundaries demonstrates the significant capacity of the U.S. Pacific Coast EEZ to support shelfish and finfish mariculture alongside marine conservation, when site selection accounts for permitting rules, reserve boundaries, and ever-changing ocean conditions.</p>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Aquarium of the Pacific. (2026). Yellowtail (Seriola dorsalis). Online Learning Center. https://www.aquariumofpacific.org/onlinelearningcenter/species/california_yellowtail</li>
+<li>Flanders Marine Institute. (2023). Maritime Boundaries Geodatabase: Maritime Boundaries and Exclusive Economic Zones (200NM) (Version 12) [Data set]. Marine Regions. https://www.marineregions.org/</li>
+<li>Fofonoff, P. W., Ruiz, G. M., Steves, B., Simkanin, C., &amp; Carlton, J. T. (2018). Crassostrea gigas. National Exotic Marine and Estuarine Species Information System (NEMESIS). Smithsonian Environmental Research Center. https://invasions.si.edu/nemesis/jtmd/species_summary/crassostrea%20gigas</li>
+<li>Food and Agriculture Organization of the United Nations (FAO). (2024). Cultured aquatic species information programme: Crassostrea gigas (Thunberg, 1793). Fisheries and Aquaculture Division. https://www.fao.org/fishery/culturedspecies/crassostrea_gigas/en</li>
+<li>GEBCO Compilation Group. (2023). GEBCO gridded bathymetry data [Data set]. General Bathymetric Chart of the Oceans. https://www.gebco.net/</li>
+<li>Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. (2017). Mapping the global potential for marine aquaculture. Nature Ecology &amp; Evolution, 1(9), 1317–1324. https://doi.org/10.1038/s41559-017-0257-9</li>
+<li>Goetz, F. W., Anulacion, B. F., Arkoosh, M. R., Cook, M. A., Dickhoff, W. W., Dietrich, J. P., Fairgrieve, W. T., Hayman, E. S., Hicks, M. B., Jensen, C., Lee, J. S. F., Luckenbach, J. A., Massee, K. C., Middleton, M. A., O’Neill, S. M., Rhodes, L. D., Rickard, J. P., Rust, M. B., &amp; Ylitalo, G. M. (2021). Status of sablefish, Anoplopoma fimbria, aquaculture. Journal of the World Aquaculture Society, 52(3), 607–646. https://doi.org/10.1111/jwas.12769</li>
+<li>Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M., &amp; O’Keefe, M. (2011). Blue frontiers: Managing the environmental costs of aquaculture. The WorldFish Center.</li>
+<li>Lancaster, D. (2017). Developing scallop and geoduck aquaculture on British Columbia’s Central Coast: Recommendations from experts. University of Victoria &amp; Central Coast Indigenous Resource Alliance.</li>
+<li>Liu, G., Heron, S. F., Eakin, C. M., De La Cour, J. L., Geiger, E. F., Tirak, K. V., Skirving, W. J., &amp; Strong, A. E. (2018). NOAA Coral Reef Watch (CRW) Daily Global 5-km (0.05 degree) Satellite Coral Bleaching Heat Stress Monitoring Product Suite (Version 3.1) [Data set]. NOAA National Centers for Environmental Information. https://doi.org/10.25921/6jgr-pt28</li>
+<li>Morro, B., Davidson, K., Adams, T. P., Falconer, L., Holloway, M., Dale, A., Aleynik, D., Thies, P. R., Khalid, F., Hardwick, J., Smith, H., Gillibrand, P. A., &amp; Rey‐Planellas, S. (2022). Offshore aquaculture of finfish: Big expectations at sea. Reviews in Aquaculture, 14(2), 791–815. https://doi.org/10.1111/raq.12625</li>
+<li>NOAA Office of National Marine Sanctuaries. (2023). NOAA Marine Protected Areas Inventory [Data set]. National Oceanic and Atmospheric Administration. https://marineprotectedareas.noaa.gov/dataanalysis/mpainventory/</li>
+<li>United Nations. (2015). Transforming our world: The 2030 agenda for sustainable development (Resolution No.&nbsp;A/RES/70/1).</li>
+</ol>
 
 
 </section>
