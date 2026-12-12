@@ -234,9 +234,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<p><strong>Author</strong>: <a href="https://github.com/roshananair">Roshan Andres Nair</a></p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Global food supply and security remain persistent challenges prioritised by the United Nations Sustainable Development Goals (SDGs), particularly SDG 2 (Zero Hunger) and SDG 12 (Responsible Consumption and Production) (United Nations, 2015). Mariculture (marine aquaculture) has the potential to offer a more sustainable protein source than terrestrial livestock production to supply global demand (Hall et al., 2011), with projections suggesting it could satisfy global seafood demand using less than 0.015% of total ocean area (Gentry et al., 2017). At the same time, SDG 14 (Life Below Water) highlights the need for responsible stewardship of oceans and fisheries (United Nations, 2015). In the United States, realising the potential for sustainable expansion of Pacific Coast mariculture requires balancing species’ physiological requirements with existing conservation areas. This analysis identifies thermally and bathymetrically suitable mariculture environments across five United States Exclusive Economic Zone (EEZ) regions for four commercially important West Coast species, while excluding Marine Protected Areas (MPAs) that do not permit mariculture. Using raster overlays and zonal statistics, this geospatial workflow quanitifies gross biophysically suitable habitat and net suitable mariculture area after accounting for strictly protected waters.</p>
+<p>Global food supply and security remain persistent challenges prioritised by the United Nations Sustainable Development Goals (SDGs), particularly SDG 2 (Zero Hunger) and SDG 12 (Responsible Consumption and Production) (United Nations, 2015). Mariculture (marine aquaculture) has the potential to offer a more sustainable protein source than terrestrial livestock production to supply global demand (Hall et al., 2011), with projections suggesting it could satisfy global seafood demand using less than 0.015% of total ocean area (Gentry et al., 2017). At the same time, SDG 14 (Life Below Water) highlights the need for responsible stewardship of oceans and fisheries (United Nations, 2015). In the United States, realising the potential for sustainable expansion of Pacific Coast mariculture requires balancing species’ physiological requirements with existing conservation areas. This analysis identifies thermally and bathymetrically suitable mariculture environments across five United States Exclusive Economic Zone (EEZ) sub-regions for four commercially important West Coast species, while excluding Marine Protected Areas (MPAs) that do not permit mariculture. Using raster overlays and zonal statistics, this geospatial workflow quanitifies gross biophysically suitable habitat and net suitable mariculture area after accounting for strictly protected waters.</p>
 </section>
 <section id="terms" class="level2">
 <h2 class="anchored" data-anchor-id="terms">Terms</h2>
@@ -358,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>stricter_protection_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'No Take'</span>, <span class="st">'No Access'</span>, <span class="st">'Zoned w/No Take Areas'</span>)</span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>mpa_stricter <span class="ot">&lt;-</span> mpa_vector[mpa_vector<span class="sc">$</span>Prot_Lvl <span class="sc">%in%</span> stricter_protection_levels, ]</span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Rasterising protetced MPAs (1 = aquaculture prohibited)</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Rasterising protected MPAs (1 = aquaculture prohibited)</span></span>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>mpa_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(mpa_stricter, sst_mean_c, <span class="at">field =</span> <span class="dv">1</span>, <span class="at">background =</span> <span class="dv">0</span>)</span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating cell areas, extracting total areas by EEZ polygon</span></span>
@@ -426,7 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="suitability-function-for-multiple-species" class="level2">
 <h2 class="anchored" data-anchor-id="suitability-function-for-multiple-species">Suitability Function for Multiple Species</h2>
-<p>To evaluate the suitability of each target species systematically, the <code>suitable()</code> function has the following workflow:</p>
+<p>To evaluate the suitability of each target species systematically, the suitable() function has the following workflow:</p>
 <ol type="1">
 <li><strong>Binary Reclassification</strong>: Assigning 1 to cells within the species’ suitable temperature and depth tolerance windows and 0 to cells outside of them. Bathymetric values are negative below sea level, so min_depth and max_depth are evaluated between -max_depth and -min_depth.</li>
 <li><strong>Gross vs.&nbsp;Net Spatial Overlay</strong>: Multiplying the reclassified depth and SST layers to isolate the gross biophysical suitability, then multiplying by (1 - mpa_raster) to remove MPAs prohibiting mariculture and to produce net suitable areas.</li>
@@ -438,7 +439,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Show R Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>suitable <span class="ot">&lt;-</span> <span class="cf">function</span>(min_temp_c, max_temp_c, min_depth_m, max_depth_m, species){</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify depth, negative values below sea level</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassifying depth, negative values below sea level</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  bathymetry_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span>min_depth_m, <span class="dv">9999</span>, <span class="dv">0</span>,</span>
@@ -448,7 +449,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  bathymetry_reclass <span class="ot">&lt;-</span> <span class="fu">classify</span>(bathymetry, bathymetry_matrix, <span class="at">include.lowest =</span> <span class="cn">TRUE</span>, <span class="at">right =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassify SST (Celcius)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reclassifying SST (Celcius)</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  sst_matrix <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="sc">-</span><span class="dv">9999</span>, min_temp_c, <span class="dv">0</span>,</span>
@@ -506,7 +507,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Applying each target species’ biophysical requirements across the aligned environmental rasters reveals latitudinal and bathymetric paterns of mariculture suitability along the U.S. Pacific Coast.</p>
 <ol type="1">
 <li><strong>Pacific Oyster (Crassostrea gigas)</strong>: Has broad nearshore suitability driven by a wide thermal tolerance. Protected bays and shallow coastal shelves also drive suitability for this oyster in Washington, Central, and Southern California.</li>
-<li><strong>Pacific Geoduck (Panopea generosa)</strong>: Has a localised nearshore suitability distribution due to the shallow intertidal waters needed to culture geoduck and harvest by diver. Suitable areas are concentrated in Washington, secondarily in Central California, where there are shallow shelves and bays.</li>
+<li><strong>Pacific Geoduck (Panopea generosa)</strong>: Has a localised nearshore suitability distribution due to the shallow intertidal waters needed to culture geoduck and harvest by diver. Suitable areas are concentrated in Washington, and secondarily in Central California, where there are shallow shelves and bays.</li>
 <li><strong>California Yellowtail (Seriola dorsalis)</strong>: Has the strongest latitudinal restriction, requiring warmer water off the coast of Southern California in locations where offshore net-pens can be anchored. Yellowtail has no viable suitable mariculture area, according to this model, North of Southern California.</li>
 <li><strong>Sablefish (Anoplopoma fimbria)</strong>: Has the largest spatial footprint for suitability along the Pacific Coast, as offshore net-pens can be anchored across the continental shelf, and sablefish tolerate cooler temperature waters of Washington and Oregon particularly. Suitability is more limited in California’s warmer waters.</li>
 </ol>
@@ -552,12 +553,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="impacts-of-mpa-exclusion" class="level2">
 <h2 class="anchored" data-anchor-id="impacts-of-mpa-exclusion">Impacts of MPA Exclusion</h2>
 <p>Comparing gross biophysical suitability (ocean environments meeting temperature and depth requirements for the organism) for mariculture with net available area (suitable area outside of strictly protected MPAs) reveals how marine conservation policy shapes the potential for maricultural growth on the U.S. Pacific Coast. Evaluating biophysical parameters alone vastly overestimates realistically suitable area, as areas that are suitable for mariculture are oftem prime natural habitats and may have a conservation designation. Separating available habitat from MPA exclusions tells a regional story.</p>
-<ol type="1">
-<li><strong>Nearshore vs.&nbsp;Offshore</strong>: Shallow-water bivales, like the Pacific Oyster and Pacific Geoduck, and the warm-water California Yellowtail experience strong reductions in suitable mariculture space from MPA exclusions, as MPA’s are concentrated along coasts and island shelves. Whereas, Sablefish retain the majority of bross biophysical footprint, as suitable offshore continental shelf environments often extend beyond coastal MPAs.</li>
-</ol>
+<p><strong>Nearshore vs.&nbsp;Offshore</strong>: Shallow-water bivales, like the Pacific Oyster and Pacific Geoduck, and the warm-water California Yellowtail experience strong reductions in suitable mariculture space from MPA exclusions, as MPA’s are concentrated along coasts and island shelves. Whereas, Sablefish retain the majority of bross biophysical footprint, as suitable offshore continental shelf environments often extend beyond coastal MPAs.</p>
 <section id="mapping-pacific-coast-marine-protected-areas" class="level3">
 <h3 class="anchored" data-anchor-id="mapping-pacific-coast-marine-protected-areas">Mapping Pacific Coast Marine Protected Areas</h3>
-<p>U.S. Pacific Coast Marine Protected Areas are heavily concentrated in Washington and Central California, as well as around the California Channel Islands. Most of these sites encompass shallow nearshore or shelf environments managed under multiple-use designations that have the potential to permit some types of mariculture. While Southern California and the Channel Islands contain large MPAs, more strict no-take reserves that prohibit aquaculture are smaller coastal areas. Consequently, these stricter MPA exclusions reude the sutiable area for mariculture for three of these four target species—Pacific Oyster, Pacific Geoduck, and Sablefish—while California Yellowtail’s offshore shelf suitable habitat remains unaffected.</p>
+<p>U.S. Pacific Coast Marine Protected Areas are heavily concentrated in Washington and Central California, as well as around the California Channel Islands. Most of these sites encompass shallow nearshore or shelf environments managed under multiple-use designations that have the potential to permit some types of mariculture. While Southern California and the Channel Islands contain large MPAs, more strict no-take reserves that prohibit aquaculture are smaller coastal areas. Consequently, these stricter MPA exclusions reduce the sutiable area for mariculture for three of these four target species—Pacific Oyster, Pacific Geoduck, and Sablefish—while California Yellowtail’s offshore shelf suitable habitat remains unaffected.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
@@ -591,7 +590,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="comparing-suitable-area-between-species-regions-after-mpa-exclusions" class="level3">
 <h3 class="anchored" data-anchor-id="comparing-suitable-area-between-species-regions-after-mpa-exclusions">Comparing Suitable Area Between Species &amp; Regions After MPA Exclusions</h3>
-<p>Evaluating biophysical tolerances alone can</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
@@ -838,7 +836,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li><strong>5 km Resolution &amp; Narrow Coastal MPAs</strong>: Rasterising MPA polygons onto a 5 km grid could underrepresent small or narrow nearshore strict MPAs. In the case of Southern California, the small and nearshore MPAs might not reduce the suitable area for some species, namely California Yellowtail, when they should.</li>
 <li><strong>Thermal Means</strong>: Using a 5-year mean annual SST baseline smoothes seasonal and daily variation in temperature, reducing the effect of extremes, which could significantly effect areas where the thermal tolerances of target species would be exceeded and cloud areas that would cause physiological thermal stress.</li>
-<li><strong>Other Maritime Uses</strong>: The oceans within EEZs are used for a varitey of human activities. This includes maritime activites like shipping, military, commercial fishing, drilling, offshore energy, transportation, and recreation, as well as land uses like industrial agriculture or logging. These uses effect the areas where mariculture could be sited, as to maintain shipping lanes, oil and gas extraction activities, ferries, active harbours, and poor water quality from industrial land use runoff, etc.</li>
+<li><strong>Other Maritime Uses</strong>: The oceans within EEZs are used for a varitey of human activities. This includes maritime activites like shipping, military, commercial fishing, drilling, offshore energy, transportation, and recreation, as well as land uses like industrial agriculture or logging. These uses effect the areas where mariculture could be sited, as to maintain shipping lanes, oil and gas extraction activities, ferries, active harbours, and steer clear of poor water quality from industrial land use runoff, etc.</li>
 </ol>
 </section>
 <section id="conclusion" class="level3">
